@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>layout mobile tablet and monitor</title>
+    <style>
+        .container{
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 1fr 9fr;
+            grid-template-rows: 1fr 1.2fr 2fr 1fr;
+            grid-template-areas: 
+            "header header "
+            "nav nav"
+            "sidebar main"
+            "advertise footer"
+            ;
+        }
+        .container>*{
+            border: 3px solid gold;
+            background-color: blanchedalmond;
+            
+        }
+        @media screen and (max-width:576px) {
+            .container{
+            display: block;
+            gap: 10px;
+            
+        }
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+    <header style="grid-area: header;">
+        <h3>The Header</h3>
+    </header>
+    <nav style="grid-area: nav;">
+        <ul>
+            <li><a href="">nav menu</a></li>
+            <li><a href="">nav menu</a></li>
+            <li><a href="">nav menu</a></li>
+        </ul>
+    </nav>
+    <main style="grid-area: main;">
+        <h2>Main articla</h2>
+        <p>Lorem ipsum dolor sit amet consectetur,
+             adipisicing elit. Molestiae, laborum 
+             laudantium provident placeat consectetur
+              rem eveniet architecto ratione inventore
+               quisquam voluptas dicta, nostrum suscipit
+             maxime quo esse deserunt sapiente perspiciatis?</p>
+    </main>
+    <aside id="sidebar" style="grid-area: sidebar;" >
+        <p>Sidebar</p>
+
+    </aside>
+    <aside id="advertise" style="grid-area: advertise;">
+        <p>Advertise</p>
+
+    </aside>
+    <footer style="grid-area: footer;">
+        <p>The footer</p>
+    </footer>
+    </div>
+</body>
+</html>

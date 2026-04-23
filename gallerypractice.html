@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallerypractice</title>
+    <style>
+        .container{
+            display: grid;
+            grid-template-columns:1fr 1fr 1fr;
+            grid-template-rows: 1fr 0.5fr 0.5fr 1fr;
+            grid-template-areas: 
+            "box1 box1 box1"
+            "box2 box3 box4"
+            "box2 box3 box5"
+            "box6 box7 box8"
+            ;
+            gap: 5px;
+            height: 100vh;
+        }
+
+        .box{
+            min-height: 120px;
+            font-weight: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: red;
+            border-radius: 10px;
+            border: 1px solid black;
+        }
+        .lion{
+            width: 100%;
+            height: 100%;
+
+        }
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .lion-container{
+            min-height: 120px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            grid-template-areas:  
+            "lion1 lion2"
+            "lion3 lion4"
+            ;
+        }
+
+        @media screen and (max-width:576px) {
+            .container{
+                display: block;
+            }
+            .lion-container{
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box" style="grid-area: box1;"><img src="images/A.jpg"></div>
+        <div class="box" style="grid-area: box2;"><img src="images/B.jpg"></div>
+        <div class="box" style="grid-area: box3;"><img src="images/C.jpg"></div>
+        <div class="box" style="grid-area: box4;"><img src="images/D.jpg"></div>
+        <div class="box" style="grid-area: box5;"><img src="images/E.jpg"></div>
+        <div class="box" style="grid-area: box6;"><img src="images/F.jpg"></div>
+        <div class="box lion-container" style="grid-area: box7;">
+            <div class="lion" style="grid-area: lion1;"><img src="images/G.jpg" alt=""></div>
+            <div class="lion" style="grid-area: lion2;"><img src="images/G.jpg" alt=""></div>
+            <div class="lion" style="grid-area: lion3;"><img src="images/G.jpg" alt=""></div>
+            <div class="lion" style="grid-area: lion4;"><img src="images/G.jpg" alt=""></div>
+        </div>
+        <div class="box" style="grid-area: box8;"><img src="images/H.jpg"></div>
+    </div>
+    
+</body>
+</html>
